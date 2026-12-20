@@ -1,0 +1,25 @@
+# Sources, versions and licensing
+
+## Credit for the placement rule
+
+[ElaiWK reported the VC3D zoom shift](https://github.com/ScrollPrize/villa/issues/2841) and demonstrated the explicit zero translation correction. Their [evidence package](https://github.com/user-attachments/files/35736181/VC3D-m7-evidence-2026-12-02.zip) includes a guarded local v2 view using symbolic links for four stores. Their [additional test](https://github.com/ScrollPrize/villa/issues/2841#issuecomment-7347036049) covers two fast derivatives. [daskaersan compared the reduction rules](https://github.com/ScrollPrize/villa/issues/2841#issuecomment-7455647463) and identified three max-pooled v2 exceptions, including one M7 product. Those results are prior work. [PR 2844](https://github.com/ScrollPrize/villa/pull/2844) addresses production of new pyramids.
+
+This implementation provides live, checked access to older public predictions from the existing VC3D command line. It uses no files or code from that evidence package. It selects a rule from samples at each adjacent scale, checks original object versions at startup and keeps the original chunk data on the public store. It also exports the two root documents to a new local directory for review.
+
+## Data
+
+[Giorgio Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri, 2026](https://github.com/ScrollPrize/open-data#citation). The [public data license](https://github.com/ScrollPrize/open-data#license) is [Creative Commons Attribution–NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Use the data and data-derived material for noncommercial purposes with credit and an indication of changes. No endorsement is implied. The same attribution and license apply here to data-derived figures and catalog extracts. The complete raw meshes, scan volumes, predictions and model weights are not included.
+
+- The selection comes from the Vesuvius Challenge [public catalog](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/metadata.json). The URLs in [sources.tsv](sources.tsv) use keys under `https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/`. The sampled documents, selected positions and hashes are represented in [origins.json](origins.json). The selection covers public surface predictions only.
+- [PHerc. 211, Priyank Aranke](https://scrollprize.substack.com/p/first-letters-emerge-from-pherc-211), segment 20261028201525, transformed into the coordinate frame of 20250821151803. The earlier segmentation and reading are Aranke's work. [Mesh metadata](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/meta.json).
+- PHerc. 139, Vesuvius Challenge catalog, segment 20260311000000 (w023), transformed into the target frame 20250728140407, revision 2. [Mesh metadata](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/20260311000000-w023_202603112281/mesh/20260311000000-on-20250728140407-9.362um-t2.tifxyz/meta.json). Both demonstration target scans have 9.362 µm voxels.
+- [Surface prediction background](https://scrollprize.org/2026_open_problems) and [M7 model](https://huggingface.co/scrollprize/surface_m7_nnunet). The demo compares model ID 20260413222639 with the older recto-090 product, ID 20250701154204, on PHerc. 139. These are existing public model outputs. No model is trained or distributed here.
+- Changes to the data for display comprise layer placement, resampling, selection of an existing mesh crop, masking unsupported cells and plotting numerical errors. The model predictions and mesh vertices stay unchanged.
+
+## Software
+
+The original code is provided under the [MIT license](LICENSE). AmfixXx developed the contribution with AI assistance. The data licenses above are separate. The independent contributions cited above and external software remain under their respective terms.
+
+- [ScrollPrize/villa 728f25b](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db), [renderer source](https://github.com/ScrollPrize/villa/blob/728f25be9a086c530cfaed82836b3da0036dc1db/volume-cartographer/apps/src/vc_render_tifxyz.cpp) and [level placement](https://github.com/ScrollPrize/villa/blob/728f25be9a086c530cfaed82836b3da0036dc1db/vc_reader/src/cpp/zarr/open.cpp).
+- Tested on the official Windows release `VC3D-728f25b-2026-12-18-win64.zip` at [VC3D releases](https://github.com/ScrollPrize/villa/releases), asset ID 903232847. The latest tag moves. Check the version and hashes before comparing runs. ZIP SHA-256 `7216a2a00f8d605f2e4e630e0f81bccbbc14e6571e7eeda457f89337f72a639e`. Executable SHA-256 `e01bd5ed9cfe37d40675166c24fe6562f09c6c4debf34c5417755efa4e846823`.
+- [VC-Delta3D 0.3.2](https://github.com/ScrollPrize/vc-delta3d/tree/427248122a088bad7d5b1209ea55c311de3378bb), [Zarr sharding specification](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/sharding-indexed/index.html), [OME-NGFF](https://ngff.openmicroscopy.org/0.5/). The placement fallback is specific to the reader tested here.

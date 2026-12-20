@@ -1,0 +1,8 @@
+# Tested reproduction and index building on CPython 3.12.
+# surface_view.py by itself uses only the Python standard library.
+numpy==2.5.5
+tifffile==2026.11.26
+numcodecs==0.17.1
+google-crc32c==1.9.1
+vc-delta3d==0.3.2
+imagecodecs==2026.11.11
